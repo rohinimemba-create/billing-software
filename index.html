@@ -1,161 +1,187 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Question Paper Generator</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>South Indian Restaurant</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Question Paper Generator</h1>
-            <p class="subtitle">Generate question papers with CO mapping (50 marks total)</p>
-        </header>
-
-        <!-- Section 1: Upload Syllabus -->
-        <section class="card" id="syllabus-section">
-            <h2>1. Upload Syllabus</h2>
-            <div class="upload-area">
-                <input type="file" id="syllabus-input" accept=".pdf,.docx,.txt" />
-                <label for="syllabus-input" class="upload-label">
-                    <span class="upload-icon">📄</span>
-                    <span>Choose PDF, DOCX, or TXT file</span>
-                </label>
-            </div>
-            <div id="syllabus-status" class="status-message" aria-live="polite"></div>
-            <div id="syllabus-preview" class="syllabus-preview" hidden></div>
-        </section>
-
-        <!-- Section 2: Question Slots Form -->
-        <section class="card" id="questions-section">
-            <h2>2. Question Slots</h2>
-            <p class="hint">Fill in questions and select CO (CO1 = Unit 1, CO2 = Others). Rules: 3×2 marks CO1, 2×2 marks CO2; 1×8 marks CO1; 1×16 marks CO1, 1×16 marks CO2.</p>
-
-            <form id="question-form">
-                <!-- 2 marks - 5 questions -->
-                <div class="question-group">
-                    <h3>2 Marks (5 questions × 2 = 10)</h3>
-                    <div class="question-slots" id="slots-2marks">
-                        <div class="question-slot">
-                            <label>Q1 <span class="marks">(2 marks)</span></label>
-                            <textarea name="q2-1" rows="2" placeholder="Enter question..."></textarea>
-                            <select name="co2-1" required>
-                                <option value="">Select CO</option>
-                                <option value="CO1">CO1 (Unit 1)</option>
-                                <option value="CO2">CO2 (Others)</option>
-                            </select>
-                        </div>
-                        <div class="question-slot">
-                            <label>Q2 <span class="marks">(2 marks)</span></label>
-                            <textarea name="q2-2" rows="2" placeholder="Enter question..."></textarea>
-                            <select name="co2-2" required>
-                                <option value="">Select CO</option>
-                                <option value="CO1">CO1 (Unit 1)</option>
-                                <option value="CO2">CO2 (Others)</option>
-                            </select>
-                        </div>
-                        <div class="question-slot">
-                            <label>Q3 <span class="marks">(2 marks)</span></label>
-                            <textarea name="q2-3" rows="2" placeholder="Enter question..."></textarea>
-                            <select name="co2-3" required>
-                                <option value="">Select CO</option>
-                                <option value="CO1">CO1 (Unit 1)</option>
-                                <option value="CO2">CO2 (Others)</option>
-                            </select>
-                        </div>
-                        <div class="question-slot">
-                            <label>Q4 <span class="marks">(2 marks)</span></label>
-                            <textarea name="q2-4" rows="2" placeholder="Enter question..."></textarea>
-                            <select name="co2-4" required>
-                                <option value="">Select CO</option>
-                                <option value="CO1">CO1 (Unit 1)</option>
-                                <option value="CO2">CO2 (Others)</option>
-                            </select>
-                        </div>
-                        <div class="question-slot">
-                            <label>Q5 <span class="marks">(2 marks)</span></label>
-                            <textarea name="q2-5" rows="2" placeholder="Enter question..."></textarea>
-                            <select name="co2-5" required>
-                                <option value="">Select CO</option>
-                                <option value="CO1">CO1 (Unit 1)</option>
-                                <option value="CO2">CO2 (Others)</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 8 marks - 1 question -->
-                <div class="question-group">
-                    <h3>8 Marks (1 question × 8 = 8)</h3>
-                    <div class="question-slots" id="slots-8marks">
-                        <div class="question-slot">
-                            <label>Q6 <span class="marks">(8 marks)</span></label>
-                            <textarea name="q8-1" rows="4" placeholder="Enter question..."></textarea>
-                            <select name="co8-1" required>
-                                <option value="">Select CO</option>
-                                <option value="CO1">CO1 (Unit 1)</option>
-                                <option value="CO2">CO2 (Others)</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 16 marks - 2 questions -->
-                <div class="question-group">
-                    <h3>16 Marks (2 questions × 16 = 32)</h3>
-                    <div class="question-slots" id="slots-16marks">
-                        <div class="question-slot">
-                            <label>Q7 <span class="marks">(16 marks)</span></label>
-                            <textarea name="q16-1" rows="4" placeholder="Enter question..."></textarea>
-                            <select name="co16-1" required>
-                                <option value="">Select CO</option>
-                                <option value="CO1">CO1 (Unit 1)</option>
-                                <option value="CO2">CO2 (Others)</option>
-                            </select>
-                        </div>
-                        <div class="question-slot">
-                            <label>Q8 <span class="marks">(16 marks)</span></label>
-                            <textarea name="q16-2" rows="4" placeholder="Enter question..."></textarea>
-                            <select name="co16-2" required>
-                                <option value="">Select CO</option>
-                                <option value="CO1">CO1 (Unit 1)</option>
-                                <option value="CO2">CO2 (Others)</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="validation-error" class="error-message" hidden></div>
-                <button type="submit" id="submit-btn" class="btn btn-primary">Submit & Process</button>
-            </form>
-        </section>
-
-        <!-- Section 3: Preview & Download -->
-        <section class="card" id="preview-section" hidden>
-            <h2>3. Preview & Download</h2>
-            <div id="paper-preview" class="paper-preview"></div>
-            <div class="download-buttons">
-                <button type="button" id="download-pdf" class="btn btn-secondary">Download PDF</button>
-                <button type="button" id="download-word" class="btn btn-secondary">Download Word</button>
-            </div>
-        </section>
+  <header class="app-header">
+    <div class="brand">
+      <h1>South Spice</h1>
+      <p class="tagline">Authentic South Indian Delights</p>
     </div>
+    <nav class="main-nav">
+      <button class="nav-link active" data-section="menu-section">Menu</button>
+      <button class="nav-link" data-section="cart-section">Cart &amp; Billing</button>
+      <button class="nav-link" data-section="reports-section">Monthly Reports</button>
+      <button class="nav-link" data-section="manage-section">Manage Menu</button>
+    </nav>
+  </header>
 
-    <!-- Libraries -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script>
-        if (typeof pdfjsLib !== 'undefined') {
-            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        }
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <main class="app-main">
+    <!-- Menu + Cart layout -->
+    <section id="menu-section" class="page-section visible">
+      <div class="two-column">
+        <div class="column">
+          <h2>Menu</h2>
+          <div id="menu-list" class="menu-grid">
+            <!-- Menu cards rendered by JS -->
+          </div>
+        </div>
+        <div class="column">
+          <h2>Cart &amp; Bill</h2>
+          <section id="cart-section-inner" class="card">
+            <div id="cart-empty" class="muted">Cart is empty. Click on an item from the menu to add it here.</div>
+            <table id="cart-table" class="cart-table hidden">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Qty</th>
+                  <th>Price</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="cart-body">
+                <!-- Cart rows rendered by JS -->
+              </tbody>
+            </table>
+            <div class="cart-summary">
+              <div class="totals">
+                <span>Grand Total:</span>
+                <span id="cart-total">₹0.00</span>
+              </div>
+              <div class="cart-actions">
+                <button id="clear-cart-btn" class="btn btn-secondary">Clear Cart</button>
+                <button id="print-bill-btn" class="btn btn-secondary">Print Bill</button>
+                <button id="pay-now-btn" class="btn btn-primary">Pay Now (QR)</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
 
-    <!-- App scripts -->
-    <script src="js/syllabus-parser.js"></script>
-    <script src="js/validator.js"></script>
-    <script src="js/export.js"></script>
-    <script src="js/app.js"></script>
+    <!-- Standalone Cart section (for nav) just anchors to same content -->
+    <section id="cart-section" class="page-section">
+      <h2>Cart &amp; Billing</h2>
+      <p class="muted">Use the menu tab for the best side‑by‑side view. This section reuses the same cart above.</p>
+    </section>
+
+    <!-- Reports -->
+    <section id="reports-section" class="page-section">
+      <h2>Monthly Sales Report</h2>
+      <div class="card">
+        <div class="reports-controls">
+          <label for="report-month">Select month:</label>
+          <input type="month" id="report-month" />
+          <button id="export-csv-btn" class="btn btn-secondary">Export CSV</button>
+        </div>
+        <div id="report-summary" class="summary-grid">
+          <!-- Summary cards via JS -->
+        </div>
+        <div class="table-wrapper">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Qty Sold</th>
+                <th>Total Amount (₹)</th>
+              </tr>
+            </thead>
+            <tbody id="report-table-body">
+              <!-- Rows via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manage Menu -->
+    <section id="manage-section" class="page-section">
+      <h2>Manage Menu</h2>
+      <div class="manage-layout">
+        <div class="card">
+          <h3 id="menu-form-title">Add Menu Item</h3>
+          <form id="menu-form">
+            <input type="hidden" id="menu-item-id" />
+            <div class="form-row">
+              <label for="menu-name">Name</label>
+              <input type="text" id="menu-name" required />
+            </div>
+            <div class="form-row">
+              <label for="menu-price">Price (₹)</label>
+              <input type="number" id="menu-price" min="1" step="1" required />
+            </div>
+            <div class="form-row">
+              <label for="menu-category">Category</label>
+              <input type="text" id="menu-category" placeholder="e.g. Tiffin, Snacks, Beverage" />
+            </div>
+            <div class="form-row">
+              <label for="menu-image">Image URL (optional)</label>
+              <input type="url" id="menu-image" placeholder="https://example.com/dosa.jpg" />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="menu-save-btn">Add Item</button>
+              <button type="button" class="btn btn-secondary" id="menu-reset-btn">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Menu Items</h3>
+          <div class="table-wrapper">
+            <table class="manage-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Price (₹)</th>
+                  <th>Category</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="manage-menu-body">
+                <!-- Rows via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pay Now QR Modal -->
+  <div id="pay-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h3>Scan &amp; Pay</h3>
+      <p>Total amount: <strong id="pay-total">₹0.00</strong></p>
+      <div class="qr-wrapper">
+        <!-- Static placeholder QR (replace src with your real QR image if needed) -->
+        <img
+          id="qr-image"
+          src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=UPI-PAYMENT"
+          alt="Payment QR Code"
+        />
+      </div>
+      <p class="muted small">
+        Ask the customer to scan this QR with their UPI / payment app. Once payment is done, click “Mark as Paid”.
+      </p>
+      <div class="modal-actions">
+        <button id="mark-paid-btn" class="btn btn-primary">Mark as Paid</button>
+        <button id="cancel-pay-btn" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable bill container (hidden in normal view, used only for print) -->
+  <div id="printable-bill" class="printable-bill">
+    <!-- Filled by JS before window.print() -->
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
+
